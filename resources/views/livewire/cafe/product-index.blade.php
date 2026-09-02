@@ -11,8 +11,12 @@
     </div>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <flux:input wire:model.live.debounce.300ms="search" placeholder="Cari nama atau SKU..." icon="magnifying-glass"
-            class="w-full sm:max-w-xs" clearable />
+        <flux:input
+            wire:model.live.debounce.300ms="search"
+            placeholder="Cari nama atau SKU..."
+            icon="magnifying-glass"
+            class="w-full sm:max-w-xs"
+            clearable />
         <div class="flex items-center gap-2">
             <flux:text class="whitespace-nowrap text-sm text-zinc-500 dark:text-zinc-400">Tampilkan:</flux:text>
             <flux:select wire:model.live="perPage" class="w-20">
@@ -23,8 +27,7 @@
         </div>
     </div>
 
-    <div
-        class="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
+    <div class="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
@@ -40,64 +43,69 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @forelse ($this->products as $product)
-                        <tr class="transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30">
-                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400">{{ $product->sku }}</td>
-                            <td class="px-4 py-3 font-medium text-zinc-900 dark:text-white">{{ $product->name }}</td>
-                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">
-                                @if ($product->category)
-                                    <flux:badge color="indigo" size="sm">{{ $product->category->name }}</flux:badge>
-                                @else
-                                    <span class="text-xs text-zinc-400">Tanpa kategori</span>
-                                @endif
-                            </td>
-                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">
-                                Rp {{ number_format($product->selling_price, 0, ',', '.') }}
-                            </td>
-                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">{{ $product->minimum_stock }}
-                                {{ $product->unit }}
-                            </td>
-                            <td class="px-4 py-3">
-                                @if ($product->is_active)
-                                    <flux:badge color="green" size="sm">Aktif</flux:badge>
-                                @else
-                                    <flux:badge color="zinc" size="sm">Nonaktif</flux:badge>
-                                @endif
-                            </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center justify-center gap-1">
-                                    <flux:button wire:click="openEditModal({{ $product->id }})" variant="ghost" size="sm"
-                                        icon="pencil" title="Edit" />
-                                    <flux:button wire:click="openDeleteModal({{ $product->id }})" variant="ghost" size="sm"
-                                        icon="trash" title="Hapus"
-                                        class="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950" />
-                                </div>
-                            </td>
-                        </tr>
+                    <tr class="transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30">
+                        <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400">{{ $product->sku }}</td>
+                        <td class="px-4 py-3 font-medium text-zinc-900 dark:text-white">{{ $product->name }}</td>
+                        <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">
+                            @if ($product->category)
+                            <flux:badge color="indigo" size="sm">{{ $product->category->name }}</flux:badge>
+                            @else
+                            <span class="text-xs text-zinc-400">Tanpa kategori</span>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">
+                            Rp {{ number_format($product->selling_price, 0, ',', '.') }}
+                        </td>
+                        <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">{{ $product->minimum_stock }} {{ $product->unit }}</td>
+                        <td class="px-4 py-3">
+                            @if ($product->is_active)
+                            <flux:badge color="green" size="sm">Aktif</flux:badge>
+                            @else
+                            <flux:badge color="zinc" size="sm">Nonaktif</flux:badge>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center justify-center gap-1">
+                                <flux:button
+                                    wire:click="openEditModal({{ $product->id }})"
+                                    variant="ghost"
+                                    size="sm"
+                                    icon="pencil"
+                                    title="Edit" />
+                                <flux:button
+                                    wire:click="openDeleteModal({{ $product->id }})"
+                                    variant="ghost"
+                                    size="sm"
+                                    icon="trash"
+                                    title="Hapus"
+                                    class="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950" />
+                            </div>
+                        </td>
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="px-4 py-16 text-center">
-                                <div class="flex flex-col items-center gap-3 text-zinc-400 dark:text-zinc-500">
-                                    <flux:icon name="cube" class="size-12 opacity-40" />
-                                    <p class="font-medium">
-                                        @if ($search)
-                                            Tidak ada produk yang cocok dengan pencarian "<span
-                                                class="text-zinc-700 dark:text-zinc-300">{{ $search }}</span>"
-                                        @else
-                                            Belum ada data produk
-                                        @endif
-                                    </p>
-                                </div>
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="7" class="px-4 py-16 text-center">
+                            <div class="flex flex-col items-center gap-3 text-zinc-400 dark:text-zinc-500">
+                                <flux:icon name="cube" class="size-12 opacity-40" />
+                                <p class="font-medium">
+                                    @if ($search)
+                                    Tidak ada produk yang cocok dengan pencarian "<span class="text-zinc-700 dark:text-zinc-300">{{ $search }}</span>"
+                                    @else
+                                    Belum ada data produk
+                                    @endif
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
         @if ($this->products->hasPages())
-            <div class="border-t border-zinc-200 px-4 py-3 dark:border-zinc-700">
-                {{ $this->products->links() }}
-            </div>
+        <div class="border-t border-zinc-200 px-4 py-3 dark:border-zinc-700">
+            {{ $this->products->links() }}
+        </div>
         @endif
     </div>
 
@@ -118,33 +126,62 @@
 
             <form wire:submit="save" class="space-y-4">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <flux:input wire:model="sku" label="SKU" placeholder="Contoh: MNM-001" required icon="hashtag" />
-
+                    <flux:input
+                        wire:model="sku"
+                        label="SKU"
+                        placeholder="Contoh: MNM-001"
+                        required
+                        icon="hashtag" />
+                    
                     <flux:select wire:model="productCategoryId" label="Kategori"
-                        wire:key="category-select-{{ $productId ?? 'new' }}">
-                        <flux:select.option value="">Pilih kategori...</flux:select.option>
+                    wire:key="category-select-{{ $productId ?? 'new' }}">
+                    <flux:select.option value="">Pilih kategori...</flux:select.option>
                         @foreach ($this->categories as $category)
-                            <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
+                        <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
                         @endforeach
                     </flux:select>
                 </div>
 
-                <flux:input wire:model="name" label="Nama Produk" placeholder="Masukkan nama produk" required
+                <flux:input
+                    wire:model="name"
+                    label="Nama Produk"
+                    placeholder="Masukkan nama produk"
+                    required
                     icon="cube" />
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <flux:input wire:model="unit" label="Satuan" placeholder="pcs" />
+                    <flux:input
+                        wire:model="unit"
+                        label="Satuan"
+                        placeholder="pcs" />
 
-                    <flux:input wire:model="sellingPrice" type="number" step="0.01" label="Harga Jual" placeholder="0"
+                    <flux:input
+                        wire:model="sellingPrice"
+                        type="number"
+                        step="0.01"
+                        label="Harga Jual"
+                        placeholder="0"
                         required />
 
-                    <flux:input wire:model="costPrice" type="number" step="0.01" label="Harga Modal" placeholder="0"
+                    <flux:input
+                        wire:model="costPrice"
+                        type="number"
+                        step="0.01"
+                        label="Harga Modal"
+                        placeholder="0"
                         required />
                 </div>
 
-                <flux:input wire:model="minimumStock" type="number" label="Stok Minimum" placeholder="0" />
+                <flux:input
+                    wire:model="minimumStock"
+                    type="number"
+                    label="Stok Minimum"
+                    placeholder="0" />
 
-                <flux:textarea wire:model="description" label="Deskripsi" placeholder="Deskripsi produk (opsional)" />
+                <flux:textarea
+                    wire:model="description"
+                    label="Deskripsi"
+                    placeholder="Deskripsi produk (opsional)" />
 
                 <div class="flex flex-col gap-3 sm:flex-row sm:gap-8">
                     <flux:switch wire:model="trackStock" label="Lacak Stok" />
@@ -186,7 +223,12 @@
             <flux:button type="button" wire:click="$set('showDeleteModal', false)" variant="ghost">
                 Batal
             </flux:button>
-            <flux:button wire:click="delete" variant="danger" size="sm" wire:loading.attr="disabled" icon="trash">
+            <flux:button
+                wire:click="delete"
+                variant="danger"
+                size="sm"
+                wire:loading.attr="disabled"
+                icon="trash">
                 <span wire:loading.remove wire:target="delete">Hapus</span>
                 <span wire:loading wire:target="delete">Menghapus...</span>
             </flux:button>
