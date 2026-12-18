@@ -13,56 +13,36 @@
         </flux:sidebar.header>
 
         <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Platform')" class="grid">
-                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
-                </flux:sidebar.item>
-            </flux:sidebar.group>
-            <flux:sidebar.group expandable heading="Favorites" class="grid">
-                <flux:sidebar.item href="#">Marketing site</flux:sidebar.item>
-                <flux:sidebar.item href="#">Android app</flux:sidebar.item>
-                <flux:sidebar.item href="#">Brand guidelines</flux:sidebar.item>
-            </flux:sidebar.group>
+            @unless (auth()->user()->isAdmin())
+                <flux:sidebar.group heading="Menu Pelanggan" class="grid">
+                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        Beranda
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="building-office" :href="route('courts.index')" :current="request()->routeIs('courts.*')" wire:navigate>
+                        Daftar Lapangan
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="calendar-days" :href="route('schedule.index')" :current="request()->routeIs('schedule.*')" wire:navigate>
+                        Jadwal & Pemesanan
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="clipboard-document-list" :href="route('reservations.history')" :current="request()->routeIs('reservations.history')" wire:navigate>
+                        Riwayat Pemesanan
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+            @endunless
 
-        </flux:sidebar.nav>
-
-        <flux:spacer />
-
-        <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Master Data')" class="grid">
-                <flux:sidebar.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.*')" wire:navigate>
-                    {{ __('Manajemen User') }}
-                </flux:sidebar.item>
-                <flux:sidebar.item icon="shield-check" :href="route('roles.index')" :current="request()->routeIs('roles.*')" wire:navigate>
-                    {{ __('Manajemen Role') }}
-                </flux:sidebar.item>
-                <flux:sidebar.item icon="key" :href="route('permissions.index')" :current="request()->routeIs('permissions.*')" wire:navigate>
-                    {{ __('Manajemen Permission') }}
-                </flux:sidebar.item>
-            </flux:sidebar.group>
-
-            <flux:sidebar.group :heading="__('Manajemen Cafe')" class="grid">
-                <flux:sidebar.item icon="tag" :href="route('cafe.product-categories.index')" :current="request()->routeIs('cafe.product-categories.*')" wire:navigate>
-                    {{ __('Kategori Produk') }}
-                </flux:sidebar.item>
-                <flux:sidebar.item icon="cube" :href="route('cafe.products.index')" :current="request()->routeIs('cafe.products.*')" wire:navigate>
-                    {{ __('Produk') }}
-                </flux:sidebar.item>
-                <flux:sidebar.item icon="table-cells" :href="route('cafe.tables.index')" :current="request()->routeIs('cafe.tables.*')" wire:navigate>
-                    {{ __('Meja Cafe') }}
-                </flux:sidebar.item>
-                <flux:sidebar.item icon="truck" :href="route('cafe.suppliers.index')" :current="request()->routeIs('cafe.suppliers.*')" wire:navigate>
-                    {{ __('Supplier') }}
-                </flux:sidebar.item>
-            </flux:sidebar.group>
-
-            <!-- <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                {{ __('Repository') }}
-            </flux:sidebar.item>
-
-            <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
-            </flux:sidebar.item> -->
+            @if (auth()->user()->isAdmin())
+                <flux:sidebar.group heading="Panel Admin Lapangan" class="grid">
+                    <flux:sidebar.item icon="chart-bar-square" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>
+                        Dashboard
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="squares-2x2" :href="route('admin.courts.index')" :current="request()->routeIs('admin.courts.*')" wire:navigate>
+                        Admin Lapangan
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="calendar" :href="route('admin.reservations.index')" :current="request()->routeIs('admin.reservations.*')" wire:navigate>
+                        Kelola Pemesanan
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+            @endif
         </flux:sidebar.nav>
 
         <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
@@ -99,7 +79,7 @@
 
                 <flux:menu.radio.group>
                     <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                        {{ __('Settings') }}
+                        Pengaturan
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
@@ -113,7 +93,7 @@
                         icon="arrow-right-start-on-rectangle"
                         class="w-full cursor-pointer"
                         data-test="logout-button">
-                        {{ __('Log out') }}
+                        Keluar
                     </flux:menu.item>
                 </form>
             </flux:menu>

@@ -1,31 +1,43 @@
 <?php
 
-use App\Livewire\Cafe\CafeTableIndex;
-use App\Livewire\Cafe\ProductCategoryIndex;
-use App\Livewire\Cafe\ProductIndex;
-use App\Livewire\Cafe\SupplierIndex;
-use App\Livewire\Settings\PermissionIndex;
-use App\Livewire\Settings\RoleIndex;
-use App\Livewire\Users\UserIndex;
+use App\Livewire\Admin\AdminDashboard;
+use App\Livewire\Admin\CourtManager;
+use App\Livewire\Admin\ReservationManager;
+use App\Livewire\Customer\CourtIndex;
+use App\Livewire\Customer\CourtSchedule;
+use App\Livewire\Customer\ReservationPayment;
+use App\Livewire\Customer\ReservationHistory;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::view('dashboard', 'dashboard')->name('dashboard')->middleware('admin.court-panel');
 
-    // User Management
-    Route::get('users', UserIndex::class)->name('users.index');
+    // Halaman Pelanggan
+    Route::middleware('admin.court-panel')->group(function () {
+        Route::get('lapangan', CourtIndex::class)->name('courts.index');
+        Route::get('jadwal', CourtSchedule::class)->name('schedule.index');
+        Route::get('riwayat-pemesanan', ReservationHistory::class)->name('reservations.history');
+        Route::get('pembayaran/{reservation?}', ReservationPayment::class)->name('payments.show');
+    });
 
-    // Role & Permission Management (RBAC)
-    Route::get('roles', RoleIndex::class)->name('roles.index');
-    Route::get('permissions', PermissionIndex::class)->name('permissions.index');
-
-    // Cafe Management
-    Route::get('cafe/product-categories', ProductCategoryIndex::class)->name('cafe.product-categories.index');
-    Route::get('cafe/products', ProductIndex::class)->name('cafe.products.index');
-    Route::get('cafe/tables', CafeTableIndex::class)->name('cafe.tables.index');
-    Route::get('cafe/suppliers', SupplierIndex::class)->name('cafe.suppliers.index');
+    // Halaman Admin (dilindungi middleware peran admin)
+    Route::middleware('role:admin')->group(function () {
+        Route::prefix('admin')->name('admin.')->group(function () {
+            Route::get('dashboard', AdminDashboard::class)->name('dashboard');
+            Route::get('lapangan', CourtManager::class)->name('courts.index');
+            Route::get('pemesanan', ReservationManager::class)->name('reservations.index');
+        });
+    });
 });
 
 require __DIR__ . '/settings.php';
+
+Route::fallback(function () {
+    if (auth()->check() && auth()->user()->isAdmin()) {
+        return redirect()->route('admin.courts.index');
+    }
+
+    abort(404);
+});
